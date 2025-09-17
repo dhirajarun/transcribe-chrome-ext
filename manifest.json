@@ -1,0 +1,18 @@
+{
+  "name": "Video Conference Extension",
+  "description": "Chrome extension for video conferencing functionality",
+  "version": "1.0",
+  "manifest_version": 3,
+  "minimum_chrome_version": "116",
+  "permissions": ["tabCapture", "offscreen", "storage"],
+  "host_permissions": ["http://localhost:3002/*", "https://*.teres.ai/*", "https://teres.ai/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; connect-src 'self' wss://ink.teres.ai https://ink.teres.ai wss://dev.ink.teres.ai https://dev.ink.teres.ai ws://localhost:3002 http://localhost:3002; object-src 'self';"
+  }
+}
